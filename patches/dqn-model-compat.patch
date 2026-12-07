@@ -1,0 +1,23 @@
+diff --git a/DQN_model.py b/DQN_model.py
+index b35fb23..1e9c115 100644
+--- a/DQN_model.py
++++ b/DQN_model.py
+@@ -7,6 +7,9 @@ import gymnasium as gym
+ import matplotlib.pyplot as plt
+ import numpy as np
+ 
++import matplotlib.pyplot as plt
++is_ipython = 'inline' in plt.get_backend()
++
+ from tensordict import TensorDict
+ from torch import nn
+ from torchrl.data import TensorDictReplayBuffer, LazyMemmapStorage
+@@ -167,7 +170,7 @@ class Agent:
+         self.buffer.add(
+             TensorDict(
+                 {
+-                    "state": torch.tensor(state),
++                    "state": torch.tensor(np.array(state)),
+                     "action": torch.tensor(action),
+                     "reward": torch.tensor(reward),
+                     "new_state": torch.tensor(new_state),
